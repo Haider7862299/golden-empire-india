@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d4af37" />
+  <title>₹1 GOLDEN EMPIRE INDIA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #111111 0%, #241c08 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+    .app {
+      width: 100%;
+      max-width: 440px;
+    }
+    .header {
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffd700, #b8860b);
+      color: #111111;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.25);
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #ffd700;
+      letter-spacing: 0.4px;
+    }
+    .sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #dcdcdc;
+    }
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .plan-card {
+      background: #1a1a1a;
+      border: 1.5px solid #333333;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .plan-card.active {
+      border-color: #ffd700;
+      background: rgba(255, 215, 0, 0.12);
+      box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.35);
+    }
+    .plan-tag {
+      font-size: 12px;
+      color: #ffd700;
+      font-weight: 700;
+    }
+    .plan-price {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      color: #ffffff;
+    }
+    .plan-cycle {
+      font-size: 12px;
+      color: #bbbbbb;
+    }
+    .box {
+      background: #181818;
+      border: 1px solid #2e2e2e;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #e0e0e0;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #444;
+      background: #101010;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .btn-gold {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffd700, #d4af37);
+      color: #111111;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(46, 204, 113, 0.14);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+      color: #a8f5c5;
+      font-size: 13px;
+      display: none;
+    }
+    .pwa-note {
+      font-size: 12px;
+      color: #cccccc;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="logo-badge">₹1 GE</div>
+      <h1>₹1 GOLDEN EMPIRE INDIA</h1>
+      <p class="sub">AutoPay Membership • Daily & Monthly Plans</p>
+    </div>
+
+    <div class="plans">
+      <div class="plan-card active" id="planDaily" onclick="selectPlan('1 Day', '₹1/Daily')">
+        <div class="plan-tag">1 DAY AUTOPAY</div>
+        <div class="plan-price">₹1</div>
+        <div class="plan-cycle">Daily AutoPay</div>
+      </div>
+      <div class="plan-card" id="planMonthly" onclick="selectPlan('30 Days', '₹30/Monthly')">
+        <div class="plan-tag">30 DAYS AUTOPAY</div>
+        <div class="plan-price">₹30</div>
+        <div class="plan-cycle">Monthly AutoPay</div>
+      </div>
+    </div>
+
+    <div class="box">
+      <label for="memberName">Member Name</label>
+      <input id="memberName" type="text" placeholder="Apna naam likhein" />
+
+      <label for="upiId">UPI ID (AutoPay Mandate)</label>
+      <input id="upiId" type="text" placeholder="example@okaxis" />
+
+      <button class="btn-gold" onclick="activateAutoPay()">
+        Activate AutoPay (<span id="selectedLabel">₹1/Daily</span>)
+      </button>
+
+      <div class="status" id="statusBox"></div>
+    </div>
+
+    <div class="box pwa-note">
+      <strong>Home Screen App Icon:</strong> Browser ke menu (⋮) se <strong>Add to Home screen</strong> dabayein. <code>manifest.json</code> aur <code>icon-192.png</code> add karte hi aapka logo home screen par ban jayega.
+    </div>
+  </div>
+
+  <script>
+    let currentPlan = { duration: "1 Day", rate: "₹1/Daily" };
+
+    function selectPlan(duration, rate) {
+      currentPlan = { duration, rate };
+      document.getElementById("planDaily").classList.toggle("active", duration === "1 Day");
+      document.getElementById("planMonthly").classList.toggle("active", duration === "30 Days");
+      document.getElementById("selectedLabel").textContent = rate;
+    }
+
+    function activateAutoPay() {
+      const name = document.getElementById("memberName").value.trim() || "Member";
+      const upi = document.getElementById("upiId").value.trim();
+      const box = document.getElementById("statusBox");
+      box.style.display = "block";
+      box.innerHTML =
+        "<strong>Request Ready:</strong> " +
+        name +
+        " ke liye <strong>" +
+        currentPlan.duration +
+        " (" +
+        currentPlan.rate +
+        ")</strong> AutoPay mandate setup select hua hai" +
+        (upi ? " (" + upi + ")." : ". Real UPI AutoPay ke liye payment gateway/UPI intent backend joda ja sakta hai.");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
