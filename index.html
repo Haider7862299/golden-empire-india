@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#d4af37" />
-  <title>₹1 GOLDEN EMPIRE INDIA</title>
+  <title>₹21 GOLDEN EMPIRE INDIA</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/jpeg" href="IMG-20260928-WA0000.jpg" />
+  <link rel="apple-touch-icon" href="IMG-20260928-WA0000.jpg" />
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(160deg, #111111 0%, #241c08 100%);
+      background: linear-gradient(160deg, #1a1404, #2d2106 45%, #120d02);
       color: #ffffff;
       display: flex;
       justify-content: center;
@@ -25,194 +25,205 @@
     }
     .header {
       background: rgba(255, 215, 0, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 18px;
       padding: 18px;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .logo-badge {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 10px;
-      border-radius: 16px;
+    .logo-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 3px;
       background: linear-gradient(135deg, #ffd700, #b8860b);
-      color: #111111;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .badge {
+      display: inline-block;
+      background: #ffd700;
+      color: #1a1200;
       font-weight: 800;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.25);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
     h1 {
-      margin: 0;
+      margin: 4px 0 6px;
       font-size: 22px;
       color: #ffd700;
       letter-spacing: 0.4px;
     }
     .sub {
-      margin: 6px 0 0;
+      margin: 0;
       font-size: 13px;
-      color: #dcdcdc;
+      color: #f3e5ab;
+      line-height: 1.45;
     }
-    .plans {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .plan-card {
-      background: #1a1a1a;
-      border: 1.5px solid #333333;
-      border-radius: 16px;
-      padding: 16px 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-    .plan-card.active {
-      border-color: #ffd700;
-      background: rgba(255, 215, 0, 0.12);
-      box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.35);
-    }
-    .plan-tag {
-      font-size: 12px;
-      color: #ffd700;
-      font-weight: 700;
-    }
-    .plan-price {
-      font-size: 26px;
-      font-weight: 800;
-      margin: 6px 0 4px;
-      color: #ffffff;
-    }
-    .plan-cycle {
-      font-size: 12px;
-      color: #bbbbbb;
-    }
-    .box {
-      background: #181818;
-      border: 1px solid #2e2e2e;
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
     }
+    .price-box {
+      text-align: center;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px dashed rgba(255, 215, 0, 0.5);
+      border-radius: 14px;
+      padding: 14px 10px;
+      margin-bottom: 14px;
+    }
+    .price-main {
+      font-size: 30px;
+      font-weight: 900;
+      color: #ffd700;
+    }
+    .price-flow {
+      font-size: 13px;
+      color: #fff3c4;
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #f7f0d4;
+    }
+    .features li {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .features li:last-child { border-bottom: none; }
     label {
       display: block;
-      font-size: 13px;
-      color: #e0e0e0;
+      font-size: 12.5px;
+      color: #f3e5ab;
       margin-bottom: 6px;
+      margin-top: 10px;
     }
-    input {
+    input, select {
       width: 100%;
       padding: 12px;
       border-radius: 10px;
-      border: 1px solid #444;
-      background: #101010;
-      color: #fff;
-      font-size: 15px;
-      margin-bottom: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
     }
-    .btn-gold {
+    input:focus, select:focus {
+      border-color: #ffd700;
+    }
+    .btn {
       width: 100%;
+      margin-top: 16px;
       padding: 14px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, #ffd700, #d4af37);
-      color: #111111;
+      color: #1a1200;
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
     }
+    .btn:active { transform: scale(0.99); }
+    .note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #d8c88a;
+      text-align: center;
+      line-height: 1.4;
+    }
     .status {
       margin-top: 12px;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       background: rgba(46, 204, 113, 0.14);
       border: 1px solid rgba(46, 204, 113, 0.45);
-      color: #a8f5c5;
+      color: #d5f5e3;
       font-size: 13px;
       display: none;
+      line-height: 1.45;
     }
-    .pwa-note {
-      font-size: 12px;
-      color: #cccccc;
-      line-height: 1.5;
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: #b9aa72;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="header">
-      <div class="logo-badge">₹1 GE</div>
-      <h1>₹1 GOLDEN EMPIRE INDIA</h1>
-      <p class="sub">AutoPay Membership • Daily & Monthly Plans</p>
-    </div>
-
-    <div class="plans">
-      <div class="plan-card active" id="planDaily" onclick="selectPlan('1 Day', '₹1/Daily')">
-        <div class="plan-tag">1 DAY AUTOPAY</div>
-        <div class="plan-price">₹1</div>
-        <div class="plan-cycle">Daily AutoPay</div>
+      <div class="logo-wrap">
+        <img src="IMG-20260928-WA0000.jpg" alt="Golden Empire India Logo" />
       </div>
-      <div class="plan-card" id="planMonthly" onclick="selectPlan('30 Days', '₹30/Monthly')">
-        <div class="plan-tag">30 DAYS AUTOPAY</div>
-        <div class="plan-price">₹30</div>
-        <div class="plan-cycle">Monthly AutoPay</div>
+      <div class="badge">GOLDEN EMPIRE INDIA</div>
+      <h1>₹21 GOLDEN EMPIRE INDIA</h1>
+      <p class="sub">Initial ₹21 Verification (₹20 Lifetime + ₹1 Day 1) aur uske baad ₹1/Day (₹30/Month) AutoPay Mandate</p>
+    </div>
+
+    <div class="card">
+      <div class="price-box">
+        <div class="price-main">₹21 Initial → ₹1/Day</div>
+        <div class="price-flow">
+          <strong>₹21 = ₹20 Lifetime 1-time + ₹1 Day 1</strong><br />
+          Uske baad recurring <strong>₹1/Day (₹30/Month)</strong> AutoPay
+        </div>
       </div>
+
+      <ul class="features">
+        <li>• <strong>Day 1 Verification:</strong> ₹21 (₹20 lifetime membership + ₹1 day 1 charge)</li>
+        <li>• <strong>Recurring Mandate:</strong> ₹1/Day (approx. ₹30/Month) AutoPay</li>
+        <li>• <strong>Repo &amp; Live Host:</strong> haider7862299/golden-empire-india</li>
+      </ul>
+
+      <form id="joinForm">
+        <label for="fullName">Poora Naam</label>
+        <input id="fullName" type="text" placeholder="Apna naam likhein" required />
+
+        <label for="mobile">Mobile / UPI Number</label>
+        <input id="mobile" type="tel" placeholder="10-digit number ya UPI ID" required />
+
+        <label for="planType">Payment Flow</label>
+        <select id="planType">
+          <option value="21_initial_1_daily">₹21 Initial (₹20 Lifetime + ₹1 Day 1) → ₹1/Day (₹30/Month)</option>
+        </select>
+
+        <button type="submit" class="btn">Proceed ₹21 → ₹1/Day AutoPay</button>
+      </form>
+
+      <div id="statusBox" class="status"></div>
+      <p class="note">Mandate authorisation ke waqt initial ₹21 (₹20 lifetime + ₹1 day 1) verify hoga aur aage ₹1/Day (₹30/Month) schedule lagu rahega.</p>
     </div>
 
-    <div class="box">
-      <label for="memberName">Member Name</label>
-      <input id="memberName" type="text" placeholder="Apna naam likhein" />
-
-      <label for="upiId">UPI ID (AutoPay Mandate)</label>
-      <input id="upiId" type="text" placeholder="example@okaxis" />
-
-      <button class="btn-gold" onclick="activateAutoPay()">
-        Activate AutoPay (<span id="selectedLabel">₹1/Daily</span>)
-      </button>
-
-      <div class="status" id="statusBox"></div>
-    </div>
-
-    <div class="box pwa-note">
-      <strong>Home Screen App Icon:</strong> Browser ke menu (⋮) se <strong>Add to Home screen</strong> dabayein. <code>manifest.json</code> aur <code>icon-192.png</code> add karte hi aapka logo home screen par ban jayega.
-    </div>
+    <div class="footer">GOLDEN EMPIRE INDIA • GitHub Pages</div>
   </div>
 
   <script>
-    let currentPlan = { duration: "1 Day", rate: "₹1/Daily" };
-
-    function selectPlan(duration, rate) {
-      currentPlan = { duration, rate };
-      document.getElementById("planDaily").classList.toggle("active", duration === "1 Day");
-      document.getElementById("planMonthly").classList.toggle("active", duration === "30 Days");
-      document.getElementById("selectedLabel").textContent = rate;
-    }
-
-    function activateAutoPay() {
-      const name = document.getElementById("memberName").value.trim() || "Member";
-      const upi = document.getElementById("upiId").value.trim();
-      const box = document.getElementById("statusBox");
+    document.getElementById("joinForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("fullName").value.trim();
+      var mobile = document.getElementById("mobile").value.trim();
+      var box = document.getElementById("statusBox");
       box.style.display = "block";
       box.innerHTML =
-        "<strong>Request Ready:</strong> " +
-        name +
-        " ke liye <strong>" +
-        currentPlan.duration +
-        " (" +
-        currentPlan.rate +
-        ")</strong> AutoPay mandate setup select hua hai" +
-        (upi ? " (" + upi + ")." : ". Real UPI AutoPay ke liye payment gateway/UPI intent backend joda ja sakta hai.");
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
-      });
-    }
+        "<strong>Request Ready:</strong> " + name + " (" + mobile + ")<br>" +
+        "Flow: <strong>₹21 Initial</strong> (₹20 Lifetime + ₹1 Day 1) → <strong>₹1/Day (₹30/Month)</strong>.";
+    });
   </script>
 </body>
 </html>
